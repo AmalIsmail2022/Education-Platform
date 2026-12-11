@@ -1,0 +1,149 @@
+.bell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 10px;
+}
+.bell-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--hdr-accent-border);
+  background: var(--hdr-accent-bg);
+  color: var(--hdr-accent);
+  font-size: 17px;
+  cursor: pointer;
+  transition: var(--main-transation);
+}
+.bell-button:hover {
+  background: linear-gradient(135deg, #21a9b7 0%, #0d6770 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.bell-dark {
+  background: transparent;
+}
+.bell-badge {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--red-color);
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 18px;
+  text-align: center;
+}
+.bell-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  width: min(360px, calc(100vw - 32px));
+  max-height: 70vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 1000;
+  color: var(--text);
+}
+.bell-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.bell-link {
+  border: none;
+  background: none;
+  color: var(--link);
+  cursor: pointer;
+  font-size: 13px;
+}
+.bell-empty {
+  padding: 16px 12px;
+  color: var(--text);
+  margin: 0;
+}
+.bell-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.bell-item:hover {
+  background: var(--surface-2);
+}
+.bell-item > i {
+  font-size: 18px;
+  color: var(--link);
+  margin-top: 2px;
+}
+.bell-unread {
+  background: var(--hdr-accent-bg);
+}
+.bell-item-text {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bell-item-time {
+  display: block;
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 2px;
+}
+.bell-all {
+  display: block;
+  padding: 10px;
+  text-align: center;
+  color: var(--link);
+  font-weight: 600;
+}
+
+/* phones: smaller buttons, the panel drops from the header's edge */
+@media (max-width: 860px) {
+  .bell {
+    margin-inline-start: 0;
+    gap: 4px;
+  }
+  /* messages are in the account menu; the row has no room for the envelope */
+  .bell > a.bell-button {
+    display: none;
+  }
+  /* the phone header is always dark */
+  .bell-dark {
+    color: #7fdde6;
+  }
+  .bell-button {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+  .bell-panel {
+    position: fixed;
+    top: 64px;
+    inset-inline-end: 8px;
+    width: calc(100vw - 16px);
+    max-height: calc(100vh - 80px);
+  }
+}

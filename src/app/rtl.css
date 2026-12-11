@@ -1,0 +1,59 @@
+/* Arabic: font and fixes for right-to-left pages.
+   Most left/right spacing in the other CSS files uses logical properties
+   (margin-inline-start, inset-inline-end...), so it mirrors on its own. */
+
+html[lang="ar"] body,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea,
+html[lang="ar"] button {
+  font-family: var(--font-cairo), "Segoe UI", Tahoma, sans-serif;
+}
+
+/* letter-spacing separates Arabic letters that must stay joined */
+html[lang="ar"] * {
+  letter-spacing: normal !important;
+}
+
+/* Cairo is taller than Segoe UI; keep long Arabic lines readable */
+html[lang="ar"] p {
+  line-height: 1.8;
+}
+
+/* phone numbers, emails and codes always read left to right */
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] .ltr {
+  direction: ltr;
+  text-align: end;
+}
+
+/* language switch in the header */
+.lang-switch {
+  background: var(--hdr-accent-bg);
+  border: 1px solid var(--hdr-accent-border);
+  color: var(--hdr-accent);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  line-height: 1;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-inline-start: 12px;
+  transition: var(--main-transation);
+}
+.lang-switch:hover {
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* arrows point the other way in Arabic */
+html[dir="rtl"] .bi-arrow-left::before,
+html[dir="rtl"] .bi-arrow-right::before {
+  transform: scaleX(-1);
+}

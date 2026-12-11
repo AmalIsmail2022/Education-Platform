@@ -1,0 +1,352 @@
+section .icon-link {
+  color: var(--text);
+  margin-inline-end: 1rem !important;
+  font-size: 1.8rem;
+}
+.contactus {
+  background-color: var(--surface-2);
+  background-size: cover !important;
+  width: 100% !important;
+  padding-bottom: 70px;
+  padding-inline-start: 70px;
+  padding-inline-end: 70px;
+}
+form.emil-det-tex {
+width: 70%;}
+section.contactus h1.title {
+  /* margin-top: 70px !important; */
+  margin-bottom: 40px !important;
+
+  color: var(--text);
+  transition: 0.5s ease;
+  font-size: 2em;
+  font-weight: bold;
+}
+section.contactus h1.title:hover {
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+.contact {
+  padding-top: 60px !important;
+}
+.subtitle-form{
+float: inline-end;
+width: 70%;
+}
+section.contactus p.subtitle {
+  color: var(--text);
+  margin-bottom: 2rem;
+  line-height: 1.65rem;
+  transition: 0.5s ease;
+  font-weight: bold;
+}
+
+section.contactus p.subtitle:hover {
+  letter-spacing: 1px;
+  color: var(--text);
+}
+section.contactus form {
+}
+
+section.contactus form .emailpapa section.contactus form .textareapapa {
+  align-items: center;
+}
+
+section.contactus label {
+  margin-inline-end: 10px;
+  font-weight: bold;
+  color: var(--text);
+}
+/* section.contactus label:hover {
+  color: var(--text-muted);
+} */
+section.contactus form #email,
+section.contactus form #textarea {
+  all: unset;
+  background-color: rgba(63, 63, 70, 0.15);
+  border: 1px solid rgba(63, 63, 70);
+  width: 50% !important;
+  /* margin-inline-start: 1rem; */
+  padding: 0.5rem 1rem !important;
+  border-radius: 5px;
+  transition: var(--maintransition);
+  font-size: 1.1rem;
+}
+
+.light section.contactus form #email,
+.light section.contactus form #textarea {
+  background-color: var(--surface);
+  /* background-color: rgba(255, 255, 255, 0.162); */
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  box-shadow: 1px 1px 1px rgba(73, 73, 75, 0.1);
+  color: var(--text);
+}
+
+.light section.contactus form p {
+  color: var(--light-gray-colors);
+}
+
+section.contactus form #email:focus,
+section.contactus form #textarea:focus,
+section.contactus form #email:hover {
+  border: 1px solid var(--blue-colors);
+}
+
+.light section.contactus form #email:focus,
+.light section.contactus form #textarea:focus,
+.light section.contactus form #email:hover {
+  border: 1px solid var(--blue-colors);
+}
+
+section.contactus form #email:hover {
+  border: 1px solid var(--blue-colors);
+}
+
+section.contactus form #textarea:hover {
+  border: 1px solid var(--blue-colors);
+}
+
+.light section.contactus form #email:hover,
+.light section.contactus form #textarea:hover {
+  border: 1px solid var(--blue-colors);
+}
+
+section.contactus form #textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+section.contactus form .submit {
+  background-color: #555;
+  padding: 10px 25px !important;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 500;
+  text-transform: capitalize;
+      transition: var(--main-transation);
+  opacity: 0.5;
+  border-radius: 5px;
+  border: 1px solid rgba(63, 63, 70);
+  color: #fff;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+section.contactus form .submit:hover {
+  opacity: 1;
+  scale: 0.97;
+}
+.formpapa {
+  display: flex;
+  gap: 30px !important;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+ 
+}
+section.contactus .formpapa {
+  justify-content: space-between;
+}
+
+@media (max-width: 1100px) {
+  .contactemail {
+    height: 200px !important;
+  }
+
+  .formanimation {
+    height: 200px !important;
+    width: 200px !important;
+    margin-top: 10px !important;
+  }
+  .formpapa {
+    display: flex;
+    gap: 80px !important;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 900px) {
+  .contactemail {
+    height: 150px !important;
+    /* margin-top: 50px !important; */
+  }
+
+  .formanimation {
+    height: 150px !important;
+    width: 150px !important;
+    margin-top: 30px !important;
+  }
+  .formpapa {
+    display: flex;
+    gap: 40px !important;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 780px) {
+  .emil-det-tex {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+  }
+  section.contactus h1.title {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 30px !important;
+  }
+  section.contactus p.subtitle {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 25px !important;
+  }
+
+  section.contactus label {
+    font-size: 14px;
+    margin-inline-end: 0;
+  }
+  .contactemail {
+    display: none;
+  }
+
+  .formanimation {
+    display: none;
+  }
+  section.contactus .formpapa {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    margin-inline-end: auto;
+    margin-inline-start: auto;
+    justify-content: center !important;
+  }
+
+  section.contactus form .emailpapa,
+  .textareapapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center !important;
+  }
+
+  section.contactus form #email,
+  section.contactus form #textarea {
+    margin-inline-start: 0;
+    margin-top: 1rem;
+  }
+  section.contactus form .submit {
+    font-size: 14px !important;
+    width: 7rem;
+    padding: 0.55rem 0 !important;
+  }
+}
+@media (max-width: 576px) {
+  .contactus {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+  section.contactus h1.title {
+    font-size: 20px;
+    margin-bottom: 20px !important;
+  }
+
+  section.contactus p.subtitle {
+    font-size: 13px;
+    margin-bottom: 15px !important;
+  }
+  section.contactus form .submit {
+    font-size: 12px !important;
+    width: 7rem;
+    padding: 0.55rem 0 !important;
+  }
+  section.contactus label {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  section.contactus form #email,
+  section.contactus form #textarea {
+    margin-inline-start: 0;
+    margin-top: 1rem;
+    width: 12rem !important;
+  }
+}
+.formanimation {
+  background-color: var(--primary) !important;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  margin-top: -10px;
+}
+.emailinput {
+  flex-grow: 1 !important;
+}
+.textarea {
+  flex-grow: 1 !important;
+}
+
+/* admission form: honeypot (kept off screen, not display:none so bots still fill it) */
+.application-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.application-sent {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 80px;
+  padding: 30px 20px;
+  border: 2px dashed var(--blue-color, #3498db);
+  border-radius: 12px;
+}
+.application-sent i {
+  font-size: 48px;
+  color: var(--blue-color, #3498db);
+}
+.application-sent h2 {
+  margin: 10px 0;
+}
+.application-sent p {
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+.application-sent button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--blue-color, #3498db);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* phones: the form uses the whole width */
+@media (max-width: 760px) {
+  .contactus {
+    padding-inline: 16px;
+  }
+  form.emil-det-tex,
+  .subtitle-form,
+  section.contactus .formpapa {
+    width: 100%;
+  }
+  .emil-det-tex {
+    align-items: stretch !important;
+  }
+  section.contactus form .emailpapa,
+  section.contactus form .textareapapa {
+    width: 100% !important;
+    align-items: stretch !important;
+    gap: 6px;
+  }
+  /* the label sits above its field instead of a 12% column beside it */
+  section.contactus form .emailpapa label,
+  section.contactus form .textareapapa label {
+    width: auto !important;
+  }
+  section.contactus form input,
+  section.contactus form select,
+  section.contactus form #textarea {
+    width: 100% !important;
+    padding: 8px 10px;
+  }
+}

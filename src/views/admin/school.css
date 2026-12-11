@@ -1,0 +1,107 @@
+/* terms and classes pages (reuse .add-category* from admindashboard.css) */
+.school-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.school-form-row .add-category-form-group {
+  flex: 1 1 200px;
+}
+.add-category-form-group select {
+  padding: 10px;
+  border: 2px solid var(--deep-dark-gray-color);
+  border-radius: 5px;
+  font-size: 18px;
+  background: var(--surface);
+}
+.school-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+.school-check input {
+  width: 18px;
+  height: 18px;
+}
+.school-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.school-btn-secondary {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+}
+.school-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--green-color);
+  font-size: 13px;
+}
+.school-row-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.school-row-buttons button {
+  border: none;
+  border-radius: 5px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #fff;
+  background: var(--blue-color);
+}
+.school-row-buttons button.danger {
+  background: var(--red-color);
+}
+.school-row-buttons button.ok {
+  background: var(--green-sea-color);
+}
+.school-picker {
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  margin-bottom: 15px;
+}
+.school-picker label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+.school-picker label:hover {
+  background: var(--surface-2);
+}
+.school-picker img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.school-picker small {
+  color: var(--text);
+  margin-inline-start: auto;
+}
+.school-term-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 5px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.school-term-select select {
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 16px;
+}

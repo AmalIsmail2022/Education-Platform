@@ -1,0 +1,236 @@
+
+.form-container{
+    width: 100%;
+    /* height: 110vh; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+/* padding-top: 140px; */
+
+}
+.title-wrapper1{
+    display: flex;
+justify-content: center;
+    width: min(450px, 100%);
+    padding: 2px;
+      border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+.form-title{
+color: var(--text);
+  text-align: center;
+  padding: 5px;
+  font-size: 24px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+    /* background-color: var(--yellow-colors); */
+width: min(400px, 100%);
+      transition: var(--main-transation);
+      text-transform: capitalize;
+
+}
+.form-title:hover{
+color: var(--white-colors);
+letter-spacing: 1px;
+}
+.form{
+    width: min(500px, 100%);
+      border-radius: 5px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  padding: 15px;
+
+}
+.form-group{
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.form-label{
+    margin: 5px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    text-transform: capitalize;
+    
+}
+.form-input{
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    font-size: 21px;
+    padding: 10px;
+}
+.form-input::placeholder{
+    color: var(--text-muted);
+    text-transform: capitalize;
+
+}
+.form-btn{
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+background-color: var(--blue-colors);
+    border: none;
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--white-color);
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+          transition: var(--main-transation);
+
+}
+.form-btn:hover{
+        background-color: var(--dark-gray-colors);
+        color: var(--deep-dark-gray-colors);
+
+}
+.form-footer{
+    margin: 10px 0;
+    font-size: 17px;
+    color: var(--text);
+    text-transform: capitalize;
+    margin-top: 20px;
+}
+.form-footer-link{
+    color: var(--blue-colors);
+
+}
+.form-footer-link:hover{
+    color: var(--text);
+
+}
+/* media queries */
+@media (max-width: 520px){
+    .form{
+width: 100%;
+    }
+}
+/* ===== modern look for the account pages (register, forgot / reset password),
+   matching the login screens: lavender page, white card, rounded fields ===== */
+.form-container {
+  min-height: 100vh;
+  padding: 120px 16px 60px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(124, 58, 237, 0.14) 1px, transparent 0) 0 0 / 26px 26px,
+    linear-gradient(120deg, #e9e6ff 0%, #f4f2ff 45%, var(--bg) 100%);
+}
+@media screen {
+  :root[data-theme="dark"] .form-container {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(196, 181, 253, 0.1) 1px, transparent 0) 0 0 / 26px 26px,
+      linear-gradient(120deg, rgba(124, 108, 255, 0.22) 0%, rgba(124, 108, 255, 0.06) 50%, var(--bg) 100%);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .form-container {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(196, 181, 253, 0.1) 1px, transparent 0) 0 0 / 26px 26px,
+      linear-gradient(120deg, rgba(124, 108, 255, 0.22) 0%, rgba(124, 108, 255, 0.06) 50%, var(--bg) 100%);
+  }
+}
+.form-container > div:first-child {
+  margin-top: 0 !important;
+  padding-bottom: 22px !important;
+}
+.form-container .title-wrapper1 {
+  border: 0;
+  width: auto;
+}
+.form-container .form-title1 {
+  border: 0;
+  width: auto;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text);
+  text-transform: none;
+}
+.form-container .form-title1:hover {
+  letter-spacing: normal;
+  color: var(--text);
+}
+.form-container .form {
+  width: min(520px, 100%);
+  padding: 30px 32px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, #7c3aed 14%, var(--border));
+  background: var(--surface);
+  box-shadow: 0 30px 70px -30px rgba(76, 29, 149, 0.35);
+}
+.form-container .form-group {
+  margin-bottom: 16px;
+}
+.form-container .form-label {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: none;
+}
+.form-container .form-input {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-container select.form-input {
+  padding: 0 12px;
+}
+.form-container .form-input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+}
+.form-container .form-input::placeholder {
+  text-transform: none;
+  opacity: 0.8;
+}
+.form-container .form-btn {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5b4dff 0%, #a855f7 55%, #ec4899 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+  box-shadow: 0 14px 28px -12px rgba(124, 58, 237, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.form-container .form-btn:hover {
+  background: linear-gradient(135deg, #5b4dff 0%, #a855f7 55%, #ec4899 100%);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.form-container .form-footer {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-transform: none;
+  margin-bottom: 0 !important;
+}
+.form-container .form-footer-link {
+  color: var(--brand-text);
+  font-weight: 700;
+}
+.form-container .form-footer-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .form-container {
+    padding: 96px 12px 40px;
+  }
+  .form-container .form {
+    padding: 22px 18px;
+  }
+  .form-container .form-title1 {
+    font-size: 24px;
+  }
+}

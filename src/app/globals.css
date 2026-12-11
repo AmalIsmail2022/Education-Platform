@@ -1,0 +1,250 @@
+:root {
+  --main-color: #f8f7f2;
+  --primary-color: rgb(255, 255, 255);
+  --secondary-color:#f5f5f5;
+  --gray-color: #ffffff;
+  --dark-color: #292b2c;
+  --blue-color: #556684;
+  --green-color: #27ae60;
+  --green-sea-color: #16a085;
+  --pumpkin-color: #d35400;
+  --red-color: #d9534f;
+  --white-color: #f5f5f5;
+    --bgheader: rgba(53, 53, 58, 0.7);
+  --title: rgb(39 39 42);
+  --subtitle: rgb(82 82 91);
+  --hssubtitlehover: #787878;
+  --subtitle: rgba(82, 82, 91, 0.564);
+  --blue-colors:#01b1fa;
+  --red-colors:#b05264;
+  --yellow-colors:#fedc83;
+  --light-gray-colors:#f9f9f7;
+  --dark-gray-colors:#b4ada7;
+  --deep-dark-gray-colors:rgb(82 82 91);
+  --white-colors:#ffffff;
+  --main-transation: .5s ease;
+
+  /* theme tokens: light values here, dark values below */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f5f5f4;
+  --text: rgb(82 82 91);
+  --text-muted: #6f6f78;
+  --border: #e3e3e3;
+  --border-strong: rgb(82 82 91);
+  --ink: rgb(82 82 91);
+  --link: #556684;
+  --tint-red: #fdecea;
+  --tint-green: #e9f7ee;
+  --tint-yellow: #fff8e3;
+  --tint-blue: #e8f1fb;
+  --tint-orange: #fdf0e6;
+  --danger-text: #c0392b;
+  --success-text: #1e8449;
+  --info-text: #1f3a5f;
+  --warn-text: #b9770e;
+  --header-h: 80px;
+  /* header buttons accent (was gold): violet on light pages, lavender on dark */
+  --hdr-accent: #7c3aed;
+  --brand-text: #7c3aed;
+  --hdr-accent-bg: rgba(124, 58, 237, 0.08);
+  --hdr-accent-border: rgba(124, 58, 237, 0.32);
+  /* brand (same as the home page): violet, the logo gradient, amber accent,
+     round cards; tones = text colour + soft background for stats/alerts */
+  --brand: #7c3aed;
+  --accent: #f59e0b;
+  --brand-soft: rgba(124, 58, 237, 0.1);
+  --grad: linear-gradient(135deg, #5b4dff 0%, #a855f7 55%, #ec4899 100%);
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -12px rgba(16, 24, 40, 0.14);
+  --shadow-lg: 0 24px 60px -20px rgba(76, 60, 220, 0.35);
+  --violet: #7c3aed;
+  --violet-bg: rgba(124, 58, 237, 0.1);
+  --pink: #db2777;
+  --pink-bg: rgba(236, 72, 153, 0.1);
+  --amber: #b45309;
+  --amber-bg: rgba(245, 158, 11, 0.14);
+  --green: #047857;
+  --green-bg: rgba(16, 185, 129, 0.12);
+  --red: #dc2626;
+  --red-bg: rgba(239, 68, 68, 0.1);
+  --blue: #4f46e5;
+  --blue-bg: rgba(99, 102, 241, 0.1);
+  /* fixed brand shades for shadows and borders (the same in dark mode);
+     teal-theme.css swaps them for the home page teal */
+  --brand-glow: #7c3aed;
+  --brand-deep: #4c1d95;
+  --brand-tint: #7c6cff;
+  --brand-dark: #6d28d9;
+  --heading: var(--text);
+  color-scheme: light;
+}
+
+/* Dark theme: the "theme" cookie (data-theme on <html>) wins, otherwise the
+   device setting. Screen only, so printed report cards/receipts stay light. */
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: #131418;
+    --surface: #1c1d23;
+    --surface-2: #25262d;
+    --text: #e4e4e8;
+    --text-muted: #a3a3ad;
+    --border: #34353e;
+    --border-strong: #6c6d78;
+    --ink: #3b3c46;
+    --link: #a3b8de;
+    --tint-red: #3b2222;
+    --tint-green: #1b3226;
+    --tint-yellow: #3a3219;
+    --tint-blue: #1c2b3f;
+    --tint-orange: #3b2a1b;
+    --danger-text: #f19488;
+    --success-text: #74d3a0;
+    --info-text: #9dbfe9;
+    --warn-text: #f0c36a;
+    --hdr-accent: #c4b5fd;
+    --brand-text: #c4b5fd;
+    --hdr-accent-bg: rgba(167, 139, 250, 0.1);
+    --hdr-accent-border: rgba(167, 139, 250, 0.4);
+    --brand: #b794fc;
+    --brand-soft: rgba(167, 139, 250, 0.16);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    --violet: #c4b5fd;
+    --violet-bg: rgba(167, 139, 250, 0.16);
+    --pink: #f9a8d4;
+    --pink-bg: rgba(236, 72, 153, 0.16);
+    --amber: #fcd34d;
+    --amber-bg: rgba(245, 158, 11, 0.16);
+    --green: #6ee7b7;
+    --green-bg: rgba(16, 185, 129, 0.16);
+    --red: #fca5a5;
+    --red-bg: rgba(239, 68, 68, 0.16);
+    --blue: #a5b4fc;
+    --blue-bg: rgba(99, 102, 241, 0.18);
+    color-scheme: dark;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131418;
+    --surface: #1c1d23;
+    --surface-2: #25262d;
+    --text: #e4e4e8;
+    --text-muted: #a3a3ad;
+    --border: #34353e;
+    --border-strong: #6c6d78;
+    --ink: #3b3c46;
+    --link: #a3b8de;
+    --tint-red: #3b2222;
+    --tint-green: #1b3226;
+    --tint-yellow: #3a3219;
+    --tint-blue: #1c2b3f;
+    --tint-orange: #3b2a1b;
+    --danger-text: #f19488;
+    --success-text: #74d3a0;
+    --info-text: #9dbfe9;
+    --warn-text: #f0c36a;
+    --hdr-accent: #c4b5fd;
+    --brand-text: #c4b5fd;
+    --hdr-accent-bg: rgba(167, 139, 250, 0.1);
+    --hdr-accent-border: rgba(167, 139, 250, 0.4);
+    --brand: #b794fc;
+    --brand-soft: rgba(167, 139, 250, 0.16);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    --violet: #c4b5fd;
+    --violet-bg: rgba(167, 139, 250, 0.16);
+    --pink: #f9a8d4;
+    --pink-bg: rgba(236, 72, 153, 0.16);
+    --amber: #fcd34d;
+    --amber-bg: rgba(245, 158, 11, 0.16);
+    --green: #6ee7b7;
+    --green-bg: rgba(16, 185, 129, 0.16);
+    --red: #fca5a5;
+    --red-bg: rgba(239, 68, 68, 0.16);
+    --blue: #a5b4fc;
+    --blue-bg: rgba(99, 102, 241, 0.18);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* the font is set once on body and inherited, so the Arabic font in rtl.css
+   (Cairo on html[lang="ar"] body) reaches every element */
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+      scroll-behavior: smooth;
+
+}
+
+a {
+  text-decoration: none;
+    color: inset !important;
+
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* form fields follow the theme unless a page styles them itself */
+:where(input, select, textarea) {
+  color: inherit;
+}
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+  background-color: var(--surface);
+}
+
+/* media never pushes the page sideways on phones */
+:where(img, video, iframe, canvas) {
+  max-width: 100%;
+}
+
+/* Some Global Classes For icons */
+.bi-pencil-square {
+  color: var(--green-sea-color);
+  margin-inline-end: 15px;
+}
+
+.bi-trash-fill {
+  color: var(--red-color);
+}
+
+/* Scrollbar Classes For Google Chrome */
+html::-webkit-scrollbar {
+  width: 12px;
+}
+
+html::-webkit-scrollbar-track {
+  background-color: var(--surface-2);
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: var(--dark-color);
+  border-radius: 15px;
+}
+html {
+    scroll-behavior: smooth;
+}

@@ -1,0 +1,272 @@
+/* /parent: the parts only the parent dashboard has (child tabs, profile card,
+   course cards). The rest comes from components/ui-page/ui-page.css. */
+.pd-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+/* a child to pick: same frosted card as the page-top facts */
+.pd-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+  padding: 10px 14px 10px 10px;
+  padding-inline: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  cursor: pointer;
+  text-align: start;
+  font: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.pd-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--hdr-accent-border);
+  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--brand-deep) 45%, transparent);
+}
+.pd-tab-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--grad);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.pd-tab-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.pd-tab-text {
+  flex: 1;
+  min-width: 0;
+}
+.pd-tab b {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pd-tab small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.pd-tab-check {
+  font-size: 18px;
+  color: var(--border);
+  transition: color 0.2s ease;
+}
+/* the picked child: brand outline + soft glow + filled check */
+.pd-tab-on {
+  border-color: var(--brand-text);
+  background: color-mix(in srgb, var(--surface) 88%, var(--brand-glow));
+  box-shadow: 0 0 0 3px var(--hdr-accent-bg), 0 14px 30px -14px color-mix(in srgb, var(--brand-deep) 50%, transparent);
+}
+.pd-tab-on .pd-tab-check {
+  color: var(--brand-text);
+}
+.pd-tab-on b {
+  color: var(--brand-text);
+}
+/* needs attention: a small amber badge on the avatar's corner */
+.pd-tab-dot {
+  position: absolute;
+  top: -5px;
+  inset-inline-end: -5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #f59e0b;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* profile card */
+.pd-child {
+  animation: ui-in 0.35s ease both;
+}
+.pd-profile {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 22px;
+  overflow: hidden;
+}
+.pd-profile::before {
+  /* a thin gradient line along the top */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--grad);
+}
+.pd-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pd-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 3px;
+  background: var(--grad);
+}
+.pd-profile-name {
+  flex: 1;
+  min-width: 200px;
+}
+.pd-profile-name h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+.pd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pd-tag i {
+  color: var(--brand);
+}
+.pd-courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.pd-course {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pd-course:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.pd-course-cover {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  background: var(--grad);
+}
+.pd-course-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pd-course-pct {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(17, 12, 46, 0.6);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.pd-course-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+.pd-course-body h4 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+}
+.pd-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+}
+.pd-next i {
+  color: var(--brand);
+}
+.pd-course-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* panels */
+.pd-tab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-tab,
+  .pd-course {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  .pd-profile {
+    padding: 18px 16px;
+  }
+  .pd-profile-top .ui-btn {
+    width: 100%;
+  }
+  .pd-tab {
+    flex: 1;
+  }
+}

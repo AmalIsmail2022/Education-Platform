@@ -1,0 +1,153 @@
+/* Teacher schedule pages in the inner-page look: course attendance
+   (/courses/[id]/attendance) and one session (/sessions/[id]). */
+
+/* ---------- course attendance ---------- */
+.ca-table td {
+  vertical-align: middle;
+}
+.ca-table tbody tr:hover td {
+  background: var(--brand-soft);
+}
+.ca-table tr.ca-low td:first-child {
+  box-shadow: inset 4px 0 0 var(--red);
+}
+html[dir="rtl"] .ca-table tr.ca-low td:first-child {
+  box-shadow: inset -4px 0 0 var(--red);
+}
+.ca-name {
+  font-weight: 700;
+}
+.ca-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--tone-bg);
+  color: var(--tone);
+  font-size: 13px;
+  font-weight: 800;
+}
+.ui-page .attendance-bar {
+  width: 150px;
+  height: 24px;
+}
+.ui-page .attendance-bar b {
+  font-weight: 800;
+}
+
+/* ---------- session page ---------- */
+.ss-top {
+  margin-bottom: 16px;
+}
+.ss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ss-select {
+  flex: 1;
+  min-width: 200px;
+  width: auto;
+}
+.ss-code {
+  margin: 12px 0 4px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--grad);
+  color: #fff;
+  font-size: clamp(34px, 6vw, 52px);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.ss-roster h3 {
+  flex-wrap: wrap;
+}
+.ss-markall {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ss-markall small {
+  color: var(--text-muted);
+}
+.ss-mark-all,
+.ui-page .mark-buttons button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.ss-mark-all:hover,
+.ui-page .mark-buttons button:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.ui-page .mark-buttons {
+  gap: 6px;
+}
+.ui-page .mark-buttons button.on.present {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.ui-page .mark-buttons button.on.late {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #fff;
+}
+.ui-page .mark-buttons button.on.absent {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.ui-page .mark-buttons button.on.excused {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+/* the row takes the colour of its mark */
+.ss-row {
+  border-inline-start: 4px solid transparent;
+}
+.ss-row.present {
+  border-inline-start-color: var(--green);
+}
+.ss-row.late {
+  border-inline-start-color: var(--amber);
+}
+.ss-row.absent {
+  border-inline-start-color: var(--red);
+  background: var(--red-bg);
+}
+.ss-row.excused {
+  border-inline-start-color: var(--blue);
+}
+.ss-row small i {
+  color: var(--green);
+}
+.ss-foot {
+  margin-top: 14px;
+}
+.ss-danger {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-mark-all,
+  .ui-page .mark-buttons button {
+    transition: none;
+  }
+}

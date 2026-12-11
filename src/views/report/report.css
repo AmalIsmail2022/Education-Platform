@@ -1,0 +1,413 @@
+/* report card (A4 portrait when printed); the page top is PageTop (components/ui-page) */
+.report-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+html[dir="rtl"] .report-term {
+  padding: 5px 14px 5px 8px;
+}
+.report-term i {
+  color: var(--brand);
+}
+.report-term select {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+.report-term select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.report-term option {
+  background: var(--surface);
+  color: var(--text);
+}
+.report-body {
+  max-width: 1100px;
+}
+.report-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  overflow: hidden;
+}
+.report-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--grad);
+}
+.report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+.report-head h1 {
+  margin: 2px 0;
+  font-size: 28px;
+}
+.report-brand {
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--link);
+  font-size: 13px;
+}
+.report-student {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.report-student img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.report-student div {
+  display: grid;
+  gap: 2px;
+}
+.report-student b {
+  font-size: 20px;
+}
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.report-summary > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+.report-summary span {
+  font-size: 13px;
+  color: var(--text);
+}
+.report-summary b {
+  font-size: 24px;
+}
+.report-table th,
+.report-table td {
+  vertical-align: top;
+}
+.report-table td small {
+  color: var(--text);
+}
+.report-weights {
+  font-size: 11px;
+}
+.report-missed {
+  display: block;
+  color: var(--danger-text) !important;
+}
+.report-note-col {
+  min-width: 220px;
+}
+.report-grade {
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  background: var(--surface-2);
+}
+.report-grade.g-A {
+  background: var(--tint-green);
+  color: var(--success-text);
+}
+.report-grade.g-B {
+  background: var(--tint-blue);
+  color: var(--info-text);
+}
+.report-grade.g-C {
+  background: var(--tint-yellow);
+  color: #9a7d0a;
+}
+.report-grade.g-D {
+  background: var(--tint-orange);
+  color: var(--warn-text);
+}
+.report-grade.g-F {
+  background: var(--tint-red);
+  color: var(--danger-text);
+}
+.report-note p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.report-note small {
+  color: var(--text);
+}
+.report-note-btn {
+  display: block;
+  margin-top: 4px;
+  background: none;
+  border: none;
+  color: var(--link);
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+}
+.report-note-edit textarea {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font: inherit;
+}
+.report-note-edit div {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.report-general {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+.report-general h2 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.report-empty {
+  padding: 16px 0;
+}
+.report-foot {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text);
+  display: grid;
+  gap: 2px;
+}
+
+/* report card: the home page look (brand tokens from globals.css) */
+.report-head {
+  border-bottom: 2px dashed var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+.report-brand {
+  color: var(--brand);
+  letter-spacing: 2px;
+}
+html[dir="rtl"] .report-brand {
+  letter-spacing: 0;
+}
+.report-head h1 {
+  font-size: 30px;
+  font-weight: 800;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+.report-head p {
+  color: var(--text-muted);
+}
+.report-student img {
+  width: 68px;
+  height: 68px;
+  padding: 3px;
+  background: var(--grad);
+}
+.report-student span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.report-summary > div {
+  border: none;
+  border-radius: 16px;
+  padding: 16px 12px;
+  background: var(--violet-bg);
+}
+.report-summary > div:nth-child(2) {
+  background: var(--green-bg);
+}
+.report-summary > div:nth-child(3) {
+  background: var(--pink-bg);
+}
+.report-summary span {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.report-summary b {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+}
+.report-grade {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.report-grade.g-A {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.report-grade.g-B {
+  background: var(--blue-bg);
+  color: var(--blue);
+}
+.report-grade.g-C {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.report-grade.g-D {
+  background: var(--pink-bg);
+  color: var(--pink);
+}
+.report-grade.g-F {
+  background: var(--red-bg);
+  color: var(--red);
+}
+.report-card .report-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.report-card .report-table th {
+  background: var(--brand-soft);
+  color: var(--text);
+  font-weight: 700;
+  border: none;
+  padding: 12px;
+}
+.report-card .report-table td {
+  border: none;
+  border-top: 1px solid var(--border);
+  padding: 12px;
+}
+.report-card .report-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--brand) 4%, transparent);
+}
+.report-missed {
+  color: var(--red) !important;
+}
+.report-note-btn {
+  color: var(--brand);
+  font-weight: 700;
+}
+.report-general {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 16px;
+  background: var(--brand-soft);
+}
+.report-general h2 {
+  color: var(--brand);
+  font-weight: 800;
+}
+.report-foot {
+  color: var(--text-muted);
+}
+@media (max-width: 640px) {
+  .report-card {
+    padding: 22px 16px;
+  }
+  .report-head h1 {
+    font-size: 24px;
+  }
+}
+
+/* admin: parents */
+.parent-children {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.parent-chip {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 13px;
+}
+.parent-chip button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--danger-text);
+  padding: 0;
+}
+.parent-children select {
+  max-width: 180px;
+  padding: 3px;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  header,
+  footer,
+  .no-print,
+  .Toastify {
+    display: none !important;
+  }
+  .report-page {
+    padding: 0;
+    max-width: none;
+  }
+  .ui-body.report-body {
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    animation: none;
+  }
+  .report-card {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 14px 0 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .report-card * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .report-table {
+    font-size: 12px;
+  }
+  .table-scroll {
+    overflow: visible;
+  }
+}

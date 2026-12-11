@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنهج · offline</title>
+<style>
+  :root { --bg:#ffffff; --text:#3f3f46; --muted:#6f6f78; --card:#f5f5f4; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131418; --text:#e4e4e8; --muted:#a3a3ad; --card:#1c1d23; } }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px;
+         background:var(--bg); color:var(--text); font-family:"Segoe UI",Tahoma,Arial,sans-serif; text-align:center; }
+  .box { background:var(--card); border-radius:14px; padding:32px 24px; max-width:420px; width:100%; }
+  svg { width:72px; height:72px; }
+  h1 { font-size:22px; margin:16px 0 8px; }
+  p { color:var(--muted); line-height:1.7; margin:4px 0; }
+  .en { direction:ltr; margin-top:18px; }
+  button { margin-top:22px; background:linear-gradient(135deg,#21a9b7,#13808b); color:#fff; border:0; border-radius:8px; padding:10px 22px;
+           font-size:16px; font-weight:700; cursor:pointer; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f9c78a"/><stop offset=".55" stop-color="#f4b05a"/><stop offset="1" stop-color="#ee9a2c"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#g)"/><path d="M9 19.5c5.2-2.2 10.2-1.7 14.2 1.4v18.2c-4-2.7-9-3.2-14.2-1.2Z" fill="#fff" stroke="#9a5212" stroke-width="1.2" stroke-linejoin="round"/><path d="M39 19.5c-5.2-2.2-10.2-1.7-14.2 1.4v18.2c4-2.7 9-3.2 14.2-1.2Z" fill="#fff" stroke="#9a5212" stroke-width="1.2" stroke-linejoin="round"/><path d="M24 4.5l1.9 4.6 4.6 1.9-4.6 1.9L24 17.5l-1.9-4.6-4.6-1.9 4.6-1.9Z" fill="#ffd23f" stroke="#9a6400" stroke-width=".8" stroke-linejoin="round"/></svg>
+    <h1>لا يوجد اتصال بالإنترنت</h1>
+    <p>تحقّق من الاتصال ثم أعد المحاولة.</p>
+    <div class="en">
+      <h1>You're offline</h1>
+      <p>Check your connection and try again.</p>
+    </div>
+    <button type="button" onclick="location.reload()">إعادة المحاولة · Try again</button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,289 @@
+/* student + teacher dashboards, gradebook */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dash-stat {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 14px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+.dash-stat i {
+  font-size: 26px;
+  color: var(--link);
+}
+.dash-stat b {
+  font-size: 22px;
+}
+.dash-stat span {
+  font-size: 13px;
+  color: var(--text);
+}
+.dash-stat.warn {
+  border-color: #f39c12;
+  background: var(--tint-yellow);
+}
+.dash-stat.warn i {
+  color: #e67e22;
+}
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.dash-grid .schedule-box {
+  margin-bottom: 0;
+}
+.dash-action {
+  margin-inline-start: auto;
+  font-size: 14px;
+  font-weight: normal;
+}
+.session-item.overdue {
+  border-color: #e74c3c;
+}
+.gradebook th {
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.gradebook td {
+  white-space: nowrap;
+}
+.grade-done {
+  font-weight: 700;
+  color: var(--success-text);
+}
+.grade-pending {
+  color: #e67e22;
+}
+.gradebook-note {
+  white-space: normal !important;
+  min-width: 170px;
+}
+.gradebook-note textarea {
+  width: 100%;
+  font: inherit;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.gradebook-note .report-note-btn {
+  display: inline;
+  background: none;
+  border: none;
+  color: var(--link);
+  cursor: pointer;
+  padding: 0;
+}
+.grade-missing {
+  color: var(--text-muted);
+}
+
+/* ---------- /teacher-dashboard (on the student dashboard look, .sd) ---------- */
+.td .pd-course-cover {
+  display: block;
+}
+.td-cover-badge {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.45);
+}
+.td-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.td-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.td-meta i {
+  color: var(--brand);
+}
+.td-foot {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.td-foot .ui-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.td-add {
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background: var(--grad);
+  border: none;
+  color: #fff;
+}
+.td-add:hover:not(:disabled) {
+  color: #fff;
+  transform: rotate(90deg);
+}
+.td-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+.td-avatar-empty,
+.td-clock {
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 17px;
+}
+.td-clock {
+  border-radius: 12px;
+}
+.td-sales-sum {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.td-sales-sum span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--green-bg);
+}
+.td-sales-sum small {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.td-sales-sum b {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--green);
+}
+.td .ui-panel-action .course-badge {
+  margin: 0;
+}
+
+/* ---------- /courses/[id]/grades ---------- */
+.gb .gradebook th {
+  vertical-align: bottom;
+}
+.gb .gradebook th a {
+  color: inherit;
+  text-decoration: none;
+}
+.gb .gradebook th a:hover {
+  text-decoration: underline;
+}
+.gb .gradebook th small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.gb .gradebook td {
+  vertical-align: middle;
+}
+.gb .gradebook tbody tr:hover td {
+  background: var(--brand-soft);
+}
+.gb-student {
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+.gb-student:hover {
+  color: var(--brand);
+}
+.gb-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+.gb-progress .ui-bar {
+  flex: 1;
+  height: 6px;
+}
+.gb-progress b {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.gb .grade-done,
+.gb .grade-pending {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.gb .grade-done {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.gb .grade-pending {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.gb a.grade-done:hover,
+.gb a.grade-pending:hover {
+  filter: brightness(0.95);
+  text-decoration: underline;
+}
+.gb-average {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 13px;
+}
+.gb .gradebook-note {
+  min-width: 200px;
+}
+.gb .gradebook-note .report-note-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+.gb-note-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.gb-small {
+  padding: 5px 12px;
+  font-size: 13px;
+}

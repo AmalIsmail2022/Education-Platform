@@ -1,0 +1,37 @@
+.not-found{
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 90vh;
+    display: flex;
+}
+.not-found-title{
+    font-size: 70px;
+    font-weight: bold;
+    color: var(--red-colors);
+
+}
+.not-found-text{
+font-size: 30px;
+color: var(--text);
+margin-bottom: 30px;
+text-transform: capitalize;
+}
+.not-found-link{
+display: block;
+color: var(--deep-dark-gray-colors);
+background-color: var(--dark-gray-colors);
+font-size: 21px;
+font-weight: 500;
+padding: 5px 10px;
+border-radius: 5px;
+text-transform: capitalize;
+transition: var(--main-transition);
+
+}
+.not-found-link:hover{
+background-color: var(--ink);
+color: var(--white-colors);
+
+}

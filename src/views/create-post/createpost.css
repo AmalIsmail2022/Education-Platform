@@ -1,0 +1,89 @@
+.create-post{
+width: 100%;
+height: calc(120vh);
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+padding: 20px;
+/* background-color: var(--surface-2); */
+
+}
+.create-post-title{
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+.crete-post-form{
+width: min(700px, 100%);
+display: flex;
+flex-direction: column;
+}
+.create-post-input, .create-post-textarea, .create-post-upload{
+width: 100%;
+border-radius: 5px;
+border: 1px solid var(--border);
+font-size: 21px;
+padding: 10px;
+margin: 5px 0;
+}
+.create-post-textarea{
+resize: none;
+}
+.create-post-upload{
+background-color: var(--surface-2);
+}
+.create-post-btn{
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+background-color: var(--blue-colors);
+    border: none;
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--white-color);
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+          transition: var(--main-transation);
+}
+.create-post-btn:hover{
+        background-color: var(--dark-gray-colors);
+        color: var(--deep-dark-gray-colors);
+}
+/* media queries */
+@media (max-width: 820px){
+    .crete-post-form{
+width: 100%;
+    }
+}
+/* ---------- /create-post and /create-student-post in the inner-page look ---------- */
+.cp-form {
+  max-width: 880px;
+  margin: 0 auto;
+}
+.cp-note {
+  margin: 0;
+}
+.cp-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  animation: cp-spin 0.8s linear infinite;
+}
+@keyframes cp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cp .ui-empty-box {
+  flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-spinner {
+    animation-duration: 2s;
+  }
+}

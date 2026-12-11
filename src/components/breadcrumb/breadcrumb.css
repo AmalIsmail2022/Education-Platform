@@ -1,0 +1,61 @@
+/* Home › Courses › Physics: a pill on the brand gradient, white text */
+.breadcrumb ol {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--grad);
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--brand-glow) 70%, transparent);
+  font-size: 14px;
+  list-style: none;
+}
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.breadcrumb a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.breadcrumb [aria-current="page"] {
+  color: #fff;
+  font-weight: 800;
+}
+.breadcrumb-sep {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 2px;
+}
+
+/* on the light PageHero band: white glass, muted links, violet current page */
+.breadcrumb-glass ol {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-glow) 18%, transparent);
+  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--brand-glow) 35%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.breadcrumb-glass a {
+  color: var(--text-muted);
+}
+.breadcrumb-glass a:hover {
+  color: var(--brand-text);
+}
+.breadcrumb-glass [aria-current="page"] {
+  color: var(--brand-text);
+}
+.breadcrumb-glass .breadcrumb-sep {
+  color: var(--text-muted);
+}

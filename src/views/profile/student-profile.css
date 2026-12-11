@@ -1,0 +1,211 @@
+/* /studentprofile/[id]: the parent profile card (.pd-profile in
+   views/report/parent.css) with a photo button, subject tiles and answers. */
+.sp-avatar-wrap {
+  position: relative;
+  flex: none;
+}
+.sp-avatar {
+  width: 92px;
+  height: 92px;
+}
+.sp-photo-btn {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.sp-photo-btn:hover {
+  transform: scale(1.1);
+}
+.sp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sp-upload-on {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+}
+.sp-bio {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.sp-grid {
+  margin: 18px 0 30px;
+}
+.sp-subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+/* a subject: the home-page cover with its name on a dark band */
+.sp-subject {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--grad);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sp-subject img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sp-subject span {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 18px 12px 8px;
+  background: linear-gradient(to top, rgba(17, 12, 46, 0.8), transparent);
+  font-weight: 800;
+  font-size: 15px;
+}
+.sp-subject:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  color: #fff;
+}
+.sp-answers {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.sp-answers .post-item {
+  margin: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+.sp-danger {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.sp-delete {
+  background: var(--red-bg);
+  color: var(--red);
+  cursor: pointer;
+}
+.sp-delete:hover {
+  background: var(--red);
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-subject,
+  .sp-photo-btn {
+    transition: none;
+  }
+}
+@media (max-width: 640px) {
+  .sp-actions {
+    width: 100%;
+  }
+  .sp-actions .ui-btn {
+    flex: 1;
+  }
+}
+
+/* subjects take the full width (2 tiles side by side) */
+.ui-grid.sp-grid {
+  grid-template-columns: 1fr;
+}
+.sp-subjects {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* an answer: image beside the text, kit pills instead of the old colours */
+.sp-answers .post-item {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) 1fr;
+  gap: 20px;
+  padding: 18px;
+  width: auto;
+  box-shadow: none;
+}
+.sp-answers .post-item-image-wrapper,
+.sp-answers .post-item-image-cont {
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.sp-answers .post-item-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.sp-answers .post-item-info {
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.sp-answers .post-item-author strong {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.sp-answers .post-item-username {
+  color: var(--brand);
+  font-weight: 800;
+}
+.sp-answers .post-item-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+.sp-answers .post-item-category {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.sp-answers .post-item-description {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.sp-answers .post-item-link {
+  display: inline-flex;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 640px) {
+  .sp-answers .post-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* teacher profile (/profile/[id]): course grid title under the card */
+.tp-title {
+  margin-top: 30px;
+}

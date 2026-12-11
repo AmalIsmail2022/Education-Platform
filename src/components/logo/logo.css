@@ -1,0 +1,37 @@
+/* the logo image (home page palette): teal panel, peach-orange book tile,
+   cream writing; a teal gradient behind its rounded corners, a teal -> orange border */
+.logo {
+  display: block;
+  height: var(--logo-size);
+  width: auto;
+  border: 2px solid transparent;
+  border-radius: calc(var(--logo-size) * 0.24);
+  background:
+    linear-gradient(135deg, #2bb5c2, #13808b) padding-box,
+    linear-gradient(135deg, #21a9b7, #13808b 55%, #ee9a2c) border-box;
+  box-shadow:
+    0 0 0 3px rgba(33, 169, 183, 0.14),
+    0 8px 20px -8px rgba(13, 103, 112, 0.55);
+}
+/* dark mode: a lighter teal border reads better on dark pages */
+:root[data-theme="dark"] .logo {
+  background:
+    linear-gradient(135deg, #2bb5c2, #13808b) padding-box,
+    linear-gradient(135deg, #5fd3de, #21a9b7 55%, #f6a83a) border-box;
+  box-shadow:
+    0 0 0 3px rgba(95, 211, 222, 0.18),
+    0 8px 20px -8px rgba(13, 103, 112, 0.6);
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo {
+    background:
+      linear-gradient(135deg, #2bb5c2, #13808b) padding-box,
+      linear-gradient(135deg, #5fd3de, #21a9b7 55%, #f6a83a) border-box;
+    box-shadow:
+      0 0 0 3px rgba(95, 211, 222, 0.18),
+      0 8px 20px -8px rgba(13, 103, 112, 0.6);
+  }
+}
+.logo-mark {
+  flex-shrink: 0;
+}

@@ -1,0 +1,256 @@
+/* /posts/student-post-details/[id]: a student's homework answer, its grade
+   and the teachers' comments, in the inner-page look. */
+
+.ad-answer {
+  display: grid;
+  gap: 16px;
+}
+.ad-file a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.ad-file-preview {
+  width: 100%;
+  max-height: 460px;
+  min-height: 180px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+span.ad-file-preview {
+  color: var(--brand);
+  font-weight: 800;
+  transition: background-color 0.2s ease;
+}
+.ad-file a:hover span.ad-file-preview {
+  background: var(--brand-soft);
+}
+.ad-upload {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ad-upload label {
+  cursor: pointer;
+}
+.ad-upload.on {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+}
+.ad-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+.ad-avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--brand-soft);
+}
+.ad-avatar-empty {
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 18px;
+}
+.ad-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+.ad-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+button.ad-like {
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+button.ad-like:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.ad-like.on {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.ad-desc {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* grade card */
+.ad-score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--tone-bg);
+}
+.ad-score .ui-ring {
+  width: 64px;
+  height: 64px;
+}
+.ad-score .ui-ring span {
+  width: 52px;
+  height: 52px;
+  font-size: 15px;
+}
+.ad-score b {
+  display: block;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+.ad-score small {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.ad-feedback {
+  margin-top: 12px;
+  white-space: pre-line;
+}
+.ad-grade-form {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  gap: 12px;
+}
+.ad-grade-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ad-grade-actions .ui-btn-primary {
+  flex: 1;
+}
+.ad-instructions {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* comments inside a panel */
+.ad-comments .comment-list-count {
+  display: none;
+}
+.ui-page .add-comment {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.ui-page .add-comment-input {
+  flex: 1;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 15px;
+  text-transform: none;
+  background: var(--surface);
+  color: var(--text);
+}
+.ui-page .add-comment-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.ui-page .add-comment-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ui-page .add-comment-btn:hover {
+  background: var(--grad);
+  transform: translateY(-2px);
+}
+.ui-page .comment-list {
+  padding: 0;
+  margin: 0;
+}
+.ui-page .comment-item {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.ui-page .comment-item-username {
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: none;
+}
+.ui-page .comment-item-username:hover {
+  color: var(--brand);
+}
+.ui-page .comment-item-time {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.ui-page .comment-item-text {
+  padding: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.ui-page .comment-item-icon-wrapper {
+  padding: 4px 0 0;
+  display: flex;
+  gap: 12px;
+}
+
+.ad-split {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+@media (max-width: 960px) {
+  .ad-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .ad-author {
+    flex-wrap: wrap;
+  }
+  .ad-tools {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+  .ui-page .add-comment {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.ad-like,
+  span.ad-file-preview {
+    transition: none;
+  }
+}

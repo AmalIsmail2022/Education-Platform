@@ -1,0 +1,175 @@
+/* Teal theme: every page, for visitors and logged-in users alike, takes the
+   home page's Edunox look (teal brand, dark-teal bars, orange accent, Inter).
+   data-brand="teal" is set on <html> in app/layout.js. The violet values in
+   globals.css are only the fallback. Neutrals (bg, surface, text) still
+   follow light/dark mode. */
+:root[data-brand="teal"] {
+  --brand: #21a9b7;
+  --brand-dark: #0d6770;
+  --brand-text: #13808b;
+  --brand-soft: rgba(33, 169, 183, 0.12);
+  --accent: #eb981c;
+  --heading: #0a0a0a;
+  --grad: linear-gradient(135deg, #21a9b7 0%, #0d6770 100%);
+  --shadow-lg: 0 24px 50px -20px rgba(13, 103, 112, 0.45);
+  --brand-glow: #21a9b7;
+  --brand-deep: #0d6770;
+  --brand-tint: #21a9b7;
+  --hdr-accent: #13808b;
+  --hdr-accent-bg: rgba(33, 169, 183, 0.08);
+  --hdr-accent-border: rgba(33, 169, 183, 0.35);
+  --violet: #13808b;
+  --violet-bg: rgba(33, 169, 183, 0.12);
+  --blue: #0d6770;
+  --blue-bg: rgba(33, 169, 183, 0.12);
+  --link: #13808b;
+}
+@media screen {
+  :root[data-theme="dark"][data-brand="teal"] {
+    --brand: #3cc4d1;
+    --brand-text: #5fd3de;
+    --brand-soft: rgba(60, 196, 209, 0.16);
+    --heading: #f2f4f5;
+    --hdr-accent: #5fd3de;
+    --hdr-accent-bg: rgba(60, 196, 209, 0.1);
+    --hdr-accent-border: rgba(60, 196, 209, 0.4);
+    --violet: #5fd3de;
+    --violet-bg: rgba(60, 196, 209, 0.16);
+    --blue: #5fd3de;
+    --blue-bg: rgba(60, 196, 209, 0.16);
+    --link: #5fd3de;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-brand="teal"] {
+    --brand: #3cc4d1;
+    --brand-text: #5fd3de;
+    --brand-soft: rgba(60, 196, 209, 0.16);
+    --heading: #f2f4f5;
+    --hdr-accent: #5fd3de;
+    --hdr-accent-bg: rgba(60, 196, 209, 0.1);
+    --hdr-accent-border: rgba(60, 196, 209, 0.4);
+    --violet: #5fd3de;
+    --violet-bg: rgba(60, 196, 209, 0.16);
+    --blue: #5fd3de;
+    --blue-bg: rgba(60, 196, 209, 0.16);
+    --link: #5fd3de;
+  }
+}
+
+/* Inter for English, like the home page; Arabic keeps Cairo */
+html[data-brand="teal"]:not([lang="ar"]) body {
+  font-family: var(--font-inter), "Segoe UI", sans-serif;
+}
+
+/* ---- header: dark-teal bar instead of indigo/plum ---- */
+[data-brand="teal"] .header-scrolled {
+  background: linear-gradient(110deg, rgba(10, 61, 66, 0.96) 0%, rgba(13, 103, 112, 0.96) 60%, rgba(19, 128, 139, 0.96) 100%);
+  box-shadow: 0 8px 24px -12px rgba(10, 61, 66, 0.6);
+}
+[data-brand="teal"] .header-scrolled,
+[data-brand="teal"] .header-scrolled * {
+  --hdr-accent: #5fd3de;
+  --hdr-accent-bg: rgba(60, 196, 209, 0.14);
+  --hdr-accent-border: rgba(95, 211, 222, 0.45);
+}
+[data-brand="teal"] .header-right-link:hover {
+  color: #0d6770;
+}
+[data-brand="teal"] .header-scrolled .hdr-user-role {
+  color: #bfeff3;
+}
+[data-brand="teal"] .header-scrolled .hdr-tools .bell-badge {
+  box-shadow: 0 0 0 2px #0d6770;
+}
+@media (max-width: 860px) {
+  [data-brand="teal"] .header,
+  [data-brand="teal"] .header * {
+    --hdr-accent: #5fd3de;
+    --hdr-accent-bg: rgba(60, 196, 209, 0.14);
+    --hdr-accent-border: rgba(95, 211, 222, 0.45);
+  }
+  [data-brand="teal"] .header {
+    background: linear-gradient(110deg, rgba(10, 61, 66, 0.94) 0%, rgba(13, 103, 112, 0.94) 60%, rgba(19, 128, 139, 0.94) 100%);
+  }
+  [data-brand="teal"] .header-drawer {
+    background: linear-gradient(160deg, rgba(10, 61, 66, 0.98), rgba(13, 103, 112, 0.98));
+    border-bottom-color: rgba(95, 211, 222, 0.4);
+  }
+}
+
+/* ---- inner page band: soft teal instead of lavender ---- */
+[data-brand="teal"] .page-hero {
+  --ph-bg: linear-gradient(90deg, #bfe6ea 0%, #cdebee 42%, #e2f3f5 66%, #eef8f9 80%, #fcfefe 100%);
+  --ph-dot: rgba(33, 169, 183, 0.18);
+}
+[data-brand="teal"] .page-hero h1 {
+  color: var(--heading);
+}
+@media screen {
+  :root[data-theme="dark"][data-brand="teal"] .page-hero {
+    --ph-bg: linear-gradient(90deg, rgba(33, 169, 183, 0.3) 0%, rgba(33, 169, 183, 0.16) 45%, rgba(33, 169, 183, 0.05) 75%, transparent 100%);
+    --ph-dot: rgba(95, 211, 222, 0.12);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-brand="teal"] .page-hero {
+    --ph-bg: linear-gradient(90deg, rgba(33, 169, 183, 0.3) 0%, rgba(33, 169, 183, 0.16) 45%, rgba(33, 169, 183, 0.05) 75%, transparent 100%);
+    --ph-dot: rgba(95, 211, 222, 0.12);
+  }
+}
+
+/* ---- main buttons: solid teal pills that darken on hover (home .btn-primary) ---- */
+[data-brand="teal"] .courses-button:not(.secondary):not(.danger) {
+  background: var(--brand);
+}
+[data-brand="teal"] .courses-button:not(.secondary):not(.danger):hover:not(:disabled) {
+  background: var(--brand-dark);
+}
+
+/* ---- the glows behind the top of inner pages (UiPage): teal + orange like the home hero ---- */
+[data-brand="teal"] .ui-glow-1 {
+  background: #21a9b7;
+  opacity: 0.35;
+}
+[data-brand="teal"] .ui-glow-2 {
+  background: #eb981c;
+  opacity: 0.22;
+}
+
+/* ---- account pages (register, forgot / reset password): soft teal page, teal button ---- */
+[data-brand="teal"] .form-container {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(33, 169, 183, 0.16) 1px, transparent 0) 0 0 / 26px 26px,
+    linear-gradient(120deg, #d6eff1 0%, #eef8f9 45%, var(--bg) 100%);
+}
+@media screen {
+  :root[data-theme="dark"][data-brand="teal"] .form-container {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(95, 211, 222, 0.1) 1px, transparent 0) 0 0 / 26px 26px,
+      linear-gradient(120deg, rgba(33, 169, 183, 0.22) 0%, rgba(33, 169, 183, 0.06) 50%, var(--bg) 100%);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-brand="teal"] .form-container {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(95, 211, 222, 0.1) 1px, transparent 0) 0 0 / 26px 26px,
+      linear-gradient(120deg, rgba(33, 169, 183, 0.22) 0%, rgba(33, 169, 183, 0.06) 50%, var(--bg) 100%);
+  }
+}
+[data-brand="teal"] .form-container .form {
+  border-color: color-mix(in srgb, #21a9b7 18%, var(--border));
+  box-shadow: 0 30px 70px -30px rgba(13, 103, 112, 0.35);
+}
+[data-brand="teal"] .form-container .form-input:focus {
+  border-color: #21a9b7;
+  box-shadow: 0 0 0 4px rgba(33, 169, 183, 0.15);
+}
+[data-brand="teal"] .form-container .form-btn,
+[data-brand="teal"] .form-container .form-btn:hover {
+  background: #21a9b7;
+  box-shadow: 0 14px 28px -12px rgba(13, 103, 112, 0.7);
+}
+[data-brand="teal"] .form-container .form-btn:hover {
+  background: #0d6770;
+}
